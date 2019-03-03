@@ -5,3 +5,4 @@ This is non-comprehensive to-do list for PDO:
 * In the test procedures (test-secrets, test-request and test-contract) replace the secrets helper with a wrapper for the provisioning service enclave like what we already do for the contract enclave.
 * Replace the code passed in the invocation request with a hash. Require that the code be pushed into the storage service prior to any method invocation. That should remove one more big chunk of data from the slow path.
 * Replace the JSON encoding for the contract invocation request and response. This adds a number of additional format conversions that just slow things down. The JSON was helpful for getting the APIs figured out & debugging, but need to be replace with something faster.
+* Remove the root block from the Sawtooth transaction. There is no particular value in pushing it with the storage service replication policy. That is, the root block is just another block.

@@ -2,6 +2,7 @@ This is non-comprehensive to-do list for PDO:
 
 # Open Tasks
 
+* Add a switch to the request and contract tests to specify the name of the save file to use for the contract. Right now the multi-client tests successive clients overwrite the PDO file. This isn't really a problem (no adverse behavior).
 * Authentication mechanism for shutting down the storage, enclave and provisioning services; this should probably take the form of a signed nonce where the authorized key is stored in the service configuration file.
 * We have start, stop and status scripts for provisioning, enclave and storage services. These are all roughly the same shell script. It would be nice to have a more general mechanism for starting and stopping the services.
 * Prevent contract creator from provisioning other enclaves. This will require changing the registration transaction for Sawtooth to take a list of enclaves and then will require it to reject provisioning keys for any other enclaves. The provisioning service should also check to make sure that requesting enclaves are in the ledger.
